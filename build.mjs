@@ -1,8 +1,12 @@
 // Dựng site tĩnh (SSG): node build.mjs  →  dist/
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { SITE, SHOP, CATS, PRODUCTS, REGIONS, COOK, KEEP, GUIDE, FAQ, STEPS, TIPS } from './src/data.mjs';
 
 const OUT = 'dist';
+// Mã phiên bản theo nội dung file: đổi CSS/JS thì đường dẫn đổi, trình duyệt không dùng bản cũ trong bộ nhớ đệm
+const ver = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+const V_CSS = ver('src/app.css'), V_JS = ver('src/app.js');
 const TODAY = new Date().toISOString().slice(0, 10);
 const SIZES = [2, 5, 10, 25], OFF = { 2: 0, 5: 0, 10: 3, 25: 6 };
 const STOCK = { ok: ['Còn hàng', 'ok', 'InStock'], low: ['Sắp hết', 'warn', 'LimitedAvailability'], out: ['Hết hàng', 'bad', 'OutOfStock'] };
@@ -68,7 +72,7 @@ function head({ base, path, title, desc, type = 'website', image = '/og-share-ba
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;display=swap">
-<link rel="stylesheet" href="${base}assets/app.css">
+<link rel="stylesheet" href="${base}assets/app.css?v=${V_CSS}">
 ${preload}${ld({ '@context': 'https://schema.org', '@graph': schema })}
 </head>
 <body>`;
@@ -132,7 +136,7 @@ const fab = base => `<div class="fab" id="fab">
   </div>
   <a class="fab-btn" id="fabBtn" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Liên hệ cửa hàng qua Zalo hoặc điện thoại" aria-controls="fabPanel" aria-expanded="false"><img src="${base}assets/chatbot-avatar.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></a>
 </div>`;
-const tail = base => `${fab(base)}\n${dataTag(base)}\n<script src="${base}assets/app.js" defer></script>\n</body>\n</html>\n`;
+const tail = base => `${fab(base)}\n${dataTag(base)}\n<script src="${base}assets/app.js?v=${V_JS}" defer></script>\n</body>\n</html>\n`;
 
 const img = (p, base, sizes, eager) => `<img src="${base}images/${p.slug}-400.webp" srcset="${base}images/${p.slug}-400.webp 400w, ${base}images/${p.slug}.webp 800w" sizes="${sizes}" width="400" height="400" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const card = (p, base, hTag = 'h3') => {
@@ -371,7 +375,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(`${OUT}/404.html`, `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Không tìm thấy trang | ${esc(SHOP.name)}</title><meta name="robots" content="noindex">
-<link rel="icon" href="${ROOT}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="stylesheet" href="${ROOT}assets/app.css"></head>
+<link rel="icon" href="${ROOT}assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="stylesheet" href="${ROOT}assets/app.css?v=${V_CSS}"></head>
 <body><main class="band"><div class="wrap" style="max-width:640px">
 <a class="logo" href="${ROOT}">${LOGO(ROOT)}${esc(SHOP.name)}</a>
 <h1 style="margin-top:32px">Không tìm thấy trang này</h1>

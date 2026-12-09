@@ -64,10 +64,11 @@ nav.top .wrap{display:flex;align-items:center;gap:12px;padding:8px var(--g);min-
 .hero h1{max-width:13em}
 .hero p{font-size:17px;color:var(--mut);max-width:32em}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.art{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f3ecd6}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.veil{display:none}
-@media(min-width:768px){.hero{display:grid}.hero>*{grid-area:1/1}.art{aspect-ratio:auto;min-height:clamp(460px,44vw,620px)}.veil{display:inline}.htxt{z-index:1;align-self:center;padding-block:48px}.hin{max-width:1240px;margin:0 auto}.hin>*{max-width:min(560px,50%)}.hero h1{color:#2B241D}.hero p{color:#4a4036}.hero .ghost{background:#fffffff0;color:#2B241D;border-color:#2B241D26}}
+.art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9dcae}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+/* Lớp chuyển sắc trắng mờ bên trái để chữ tối luôn rõ trên ảnh */
+.hero-overlay{position:absolute;inset:0;display:none;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.35) 55%,rgba(255,255,255,0) 100%)}
+@media(min-width:768px){.hero{display:grid}.hero>*{grid-area:1/1}.art{aspect-ratio:auto;min-height:clamp(460px,44vw,620px)}.hero-overlay{display:block}.htxt{z-index:1;align-self:center;padding-block:48px}.hin{max-width:1240px;margin:0 auto}.hin>*{max-width:min(560px,50%)}.hero h1{color:#2B241D}.hero p{color:#4a4036}.hero .ghost{background:#fffffff0;color:#2B241D;border-color:#2B241D26}}
 
 .perks{background:var(--band);color:#FAF7F2;padding-block:22px}
 .perks ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;max-width:1240px;font-size:15px}
@@ -272,3 +273,35 @@ html.lock .toast{top:calc(8px + env(safe-area-inset-top));bottom:auto}
 .sway{transform-box:fill-box;transform-origin:bottom;animation:sway 5s ease-in-out infinite alternate}
 @keyframes sway{to{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Về chúng tôi */
+.about{display:grid;gap:24px;align-items:center}
+.aimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:var(--soft)}
+.about .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ctiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;max-width:420px}
+.ctile{display:grid;gap:6px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.ctile img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.ctile:hover span{color:var(--pri)}
+@media(min-width:860px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+/* Đầu trang danh mục: ảnh minh họa nhóm gạo */
+.chead{display:grid;gap:16px;align-items:center}
+.cimg{display:none;width:240px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+@media(min-width:768px){.chead{grid-template-columns:minmax(0,1fr) 240px;gap:32px}.cimg{display:block}}
+/* Logo chân trang */
+.flogo{display:flex;align-items:center;gap:8px}
+.logo img,.flogo img{flex:none}
+/* Nút liên hệ Zalo, gọi điện */
+.fab{position:fixed;z-index:36;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.fab>*{pointer-events:auto}
+.fab-btn{display:block;width:56px;height:56px;border-radius:50%;filter:drop-shadow(0 4px 10px rgb(43 36 29 / .28));transition:transform .15s}
+.fab-btn img{width:100%;height:100%;display:block}
+.fab-btn:hover{transform:scale(1.06)}
+.fab-tip{position:relative;margin:0;max-width:260px;padding:10px 40px 10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.45;box-shadow:0 8px 24px rgb(43 36 29 / .14)}
+.fab-x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
+.fab-panel{display:grid;gap:10px;width:min(300px,calc(100vw - 32px));padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgb(43 36 29 / .2)}
+.fab-panel[hidden],.fab-tip[hidden]{display:none}
+.fab-panel .sm-t{margin:0}
+.fab-h{margin:0;font-weight:800;font-size:17px}
+html.lock .fab,html.typing .fab{display:none}
+@media(max-width:767px){.fab{bottom:calc(88px + env(safe-area-inset-bottom))}.fab-btn{width:48px;height:48px}.toast.on~.fab{opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.fab-btn{transition:none}}

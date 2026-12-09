@@ -1,8 +1,8 @@
 # Tự dựng site và đăng lên GitHub Pages mỗi khi đẩy code lên nhánh main.
 # Cần bật một lần: Settings → Pages → Build and deployment → Source: GitHub Actions.
-# Dùng tên miền riêng: Settings → Secrets and variables → Actions → Variables,
-# tạo biến CUSTOM_DOMAIN (vd gaomekong.vn). Không có biến này thì site chạy ở
-# https://<tên-tài-khoản>.github.io/<tên-repo>/
+# Tên miền: gaomekong.com (khai báo thêm ở Settings → Pages → Custom domain).
+# Muốn đổi tên miền khác: Settings → Secrets and variables → Actions → Variables,
+# tạo biến CUSTOM_DOMAIN.
 name: Đăng site lên GitHub Pages
 
 on:
@@ -29,18 +29,10 @@ jobs:
           node-version: 20
       - name: Xác định địa chỉ site
         run: |
-          if [ -n "${{ vars.CUSTOM_DOMAIN }}" ]; then
-            echo "SITE_URL=https://${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_ENV"
-            echo "CUSTOM_DOMAIN=${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_ENV"
-          else
-            owner="${GITHUB_REPOSITORY_OWNER,,}"
-            repo="${GITHUB_REPOSITORY#*/}"
-            if [ "${repo,,}" = "${owner}.github.io" ]; then
-              echo "SITE_URL=https://${owner}.github.io" >> "$GITHUB_ENV"
-            else
-              echo "SITE_URL=https://${owner}.github.io/${repo}" >> "$GITHUB_ENV"
-            fi
-          fi
+          DOMAIN="${{ vars.CUSTOM_DOMAIN }}"
+          DOMAIN="${DOMAIN:-gaomekong.com}"
+          echo "SITE_URL=https://${DOMAIN}" >> "$GITHUB_ENV"
+          echo "CUSTOM_DOMAIN=${DOMAIN}" >> "$GITHUB_ENV"
       - name: Dựng site
         run: node build.mjs
       - uses: actions/upload-pages-artifact@v3

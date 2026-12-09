@@ -1,12 +1,12 @@
 // Dữ liệu cửa hàng. Thêm/sửa sản phẩm ở đây rồi chạy `node build.mjs`: trang, sitemap và schema tự cập nhật.
 // Mọi tên, giá, địa chỉ, số điện thoại dưới đây là dữ liệu MẪU – thay bằng thông tin thật trước khi chạy thật.
 // Địa chỉ gốc của site, không có / ở cuối. GitHub Actions đặt qua biến SITE_URL.
-export const SITE = (process.env.SITE_URL || 'https://tenmien.vn').replace(/\/$/, '');
+export const SITE = (process.env.SITE_URL || 'https://gaomekong.com').replace(/\/$/, '');
 export const SHOP = {
   name: 'Gạo Mekong',
   tagline: 'Gạo đặc sản miền Tây, xay theo đơn, giao tận nhà',
   phone: '0900 000 000', phoneIntl: '+84900000000',
-  email: 'lienhe@tenmien.vn',
+  email: 'lienhe@gaomekong.com',
   street: '123 Đường 30 Tháng 4', ward: 'Phường Xuân Khánh', district: 'Quận Ninh Kiều', city: 'Cần Thơ', postal: '900000',
   hours: '7:00 – 21:00 mỗi ngày', open: '07:00', close: '21:00',
   zalo: 'https://zalo.me/0900000000',

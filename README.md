@@ -5,9 +5,13 @@ Mỗi lần đẩy code lên nhánh `main`, GitHub Actions (`.github/workflows/p
 
 Bật một lần trong repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-- Chưa có tên miền: site chạy ở `https://<tài-khoản>.github.io/<tên-repo>/`; canonical, sitemap, Open Graph tự theo địa chỉ này.
-- Có tên miền riêng: **Settings → Secrets and variables → Actions → Variables**, tạo biến `CUSTOM_DOMAIN` (vd `gaomekong.vn`), trỏ DNS theo hướng dẫn ở Settings → Pages, bật **Enforce HTTPS**, rồi chạy lại workflow (tab Actions → Run workflow). GitHub tự chuyển http → https.
-- Lưu ý: khi site nằm ở `/<tên-repo>/`, Google không đọc `robots.txt` ở thư mục con. Sitemap vẫn nộp được trong Search Console (thuộc tính dạng URL prefix). Dùng tên miền riêng thì robots.txt hoạt động đầy đủ.
+- Tên miền: **gaomekong.com**. Canonical, sitemap, Open Graph, file CNAME đều theo tên miền này.
+- Bản ghi DNS ở nhà cung cấp tên miền:
+  - `@` loại A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `@` loại AAAA (nếu nhà cung cấp hỗ trợ): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+  - `www` loại CNAME: `nguyentrang099.github.io`
+- Trong repo: **Settings → Pages → Custom domain** nhập `gaomekong.com`, đợi kiểm tra DNS xong thì tích **Enforce HTTPS**. GitHub tự chuyển `www` và `http` về `https://gaomekong.com`.
+- Đổi sang tên miền khác: tạo biến `CUSTOM_DOMAIN` ở **Settings → Secrets and variables → Actions → Variables**.
 
 ## Dựng site trên máy
 ```
@@ -17,7 +21,7 @@ node tools/images.mjs   # (khi đổi sản phẩm) tạo lại ảnh vào stati
 ```
 Ảnh đã tạo nằm trong `static/` và được commit, nên GitHub Actions chỉ cần Node, không cần cài gì thêm.
 Sửa sản phẩm, giá, danh mục, hỏi đáp trong `src/data.mjs` rồi chạy lại `node build.mjs`; trang, sitemap và schema tự cập nhật.
-Địa chỉ site lấy từ biến `SITE_URL` (GitHub Actions tự đặt), mặc định `https://tenmien.vn`.
+Địa chỉ site lấy từ biến `SITE_URL` (GitHub Actions tự đặt), mặc định `https://gaomekong.com`.
 
 ## Đã làm trong mã nguồn
 - Toàn bộ nội dung (tên, mô tả, giá, xuất xứ, cách nấu, hỏi đáp) có sẵn trong HTML, không chờ JavaScript.
@@ -28,9 +32,9 @@ Sửa sản phẩm, giá, danh mục, hỏi đáp trong `src/data.mjs` rồi ch�
 
 ## Việc cần làm khi đưa lên tên miền thật
 1. Thay dữ liệu mẫu (giá, địa chỉ, số điện thoại, Zalo, Facebook) trong `src/data.mjs`, chạy lại build.
-2. GitHub Pages tự lo HTTPS và chuyển http → https. Nếu sau này chuyển sang VPS, xem mẫu trong `deploy/nginx.conf`, `deploy/.htaccess`.
+2. GitHub Pages tự lo HTTPS (bật Enforce HTTPS) và chuyển http, www → https://gaomekong.com. Nếu sau này chuyển sang VPS, xem mẫu trong `deploy/nginx.conf`, `deploy/.htaccess`.
 3. Nối form đặt hàng với nơi nhận đơn thật (Google Sheets, email, API). Hiện đơn chỉ được tạo trên máy khách để sao chép gửi Zalo.
-4. Google Search Console: xác minh Domain Property (hoặc URL prefix nếu dùng github.io), nộp `sitemap.xml`, kiểm tra URL Inspection cho trang chủ, 1 trang danh mục, 2–3 trang sản phẩm.
+4. Google Search Console: xác minh Domain Property `gaomekong.com` (bản ghi TXT ở DNS), nộp `https://gaomekong.com/sitemap.xml`, kiểm tra URL Inspection cho trang chủ, 1 trang danh mục, 2–3 trang sản phẩm.
 5. Rich Results Test cho 1 trang sản phẩm và trang chủ: không được có lỗi đỏ.
 6. PageSpeed Insights (Mobile): mục tiêu LCP ≤ 2,5 giây, INP ≤ 200 ms, CLS ≤ 0,1. Chat widget/tracking nếu thêm thì tải sau sự kiện `load`.
 7. Google Business Profile: dùng đúng tên, địa chỉ, số điện thoại như ở chân trang và trong schema.

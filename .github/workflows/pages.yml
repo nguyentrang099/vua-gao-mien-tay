@@ -1,0 +1,58 @@
+# Tự dựng site và đăng lên GitHub Pages mỗi khi đẩy code lên nhánh main.
+# Cần bật một lần: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Dùng tên miền riêng: Settings → Secrets and variables → Actions → Variables,
+# tạo biến CUSTOM_DOMAIN (vd gaodongxanh.vn). Không có biến này thì site chạy ở
+# https://<tên-tài-khoản>.github.io/<tên-repo>/
+name: Đăng site lên GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Xác định địa chỉ site
+        run: |
+          if [ -n "${{ vars.CUSTOM_DOMAIN }}" ]; then
+            echo "SITE_URL=https://${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_ENV"
+            echo "CUSTOM_DOMAIN=${{ vars.CUSTOM_DOMAIN }}" >> "$GITHUB_ENV"
+          else
+            owner="${GITHUB_REPOSITORY_OWNER,,}"
+            repo="${GITHUB_REPOSITORY#*/}"
+            if [ "${repo,,}" = "${owner}.github.io" ]; then
+              echo "SITE_URL=https://${owner}.github.io" >> "$GITHUB_ENV"
+            else
+              echo "SITE_URL=https://${owner}.github.io/${repo}" >> "$GITHUB_ENV"
+            fi
+          fi
+      - name: Dựng site
+        run: node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

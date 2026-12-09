@@ -295,6 +295,9 @@ html.lock .toast{top:calc(8px + env(safe-area-inset-top));bottom:auto}
 .fab>*{pointer-events:auto}
 .fab-btn{display:block;width:56px;height:56px;border-radius:50%;filter:drop-shadow(0 4px 10px rgb(43 36 29 / .28));transition:transform .15s}
 .fab-btn img{width:100%;height:100%;display:block}
+.fab-zalo{display:grid;place-items:center;align-content:center;gap:0;width:52px;height:52px;margin:0 2px 4px 0;border-radius:50%;background:#0068FF;color:#fff;text-decoration:none;font-size:11px;font-weight:700;line-height:1.1;box-shadow:0 4px 12px rgb(0 60 160 / .3);transition:transform .15s}
+.fab-zalo:hover{transform:scale(1.06)}
+.fab-zalo svg{width:20px;height:20px}
 .fab-btn:hover{transform:scale(1.06)}
 .fab-tip{position:relative;margin:0;max-width:260px;padding:10px 40px 10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.45;box-shadow:0 8px 24px rgb(43 36 29 / .14)}
 .fab-x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;border-radius:10px}
@@ -303,5 +306,5 @@ html.lock .toast{top:calc(8px + env(safe-area-inset-top));bottom:auto}
 .fab-panel .sm-t{margin:0}
 .fab-h{margin:0;font-weight:800;font-size:17px}
 html.lock .fab,html.typing .fab{display:none}
-@media(max-width:767px){.fab{bottom:calc(88px + env(safe-area-inset-bottom))}.fab-btn{width:48px;height:48px}.toast.on~.fab{opacity:0;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){.fab-btn{transition:none}}
+@media(max-width:767px){.fab{bottom:calc(88px + env(safe-area-inset-bottom))}.fab-btn{width:48px;height:48px}.fab-zalo{width:44px;height:44px;font-size:10px}.fab-zalo svg{width:17px;height:17px}.toast.on~.fab{opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.fab-btn,.fab-zalo{transition:none}}

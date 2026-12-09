@@ -30,8 +30,8 @@ const warn = [];
 const checkLen = (where, t, d) => { if (t.length < 40 || t.length > 62) warn.push(`${where}: title ${t.length} ký tự`); if (d.length < 120 || d.length > 165) warn.push(`${where}: description ${d.length} ký tự`); };
 
 /* ---------- phần dùng chung ---------- */
-// Logo hoa sen (bản 96 px cho màn hình nét gấp đôi, hiển thị 34 px). Tải ngay vì nằm ở đầu trang.
-const LOGO = b => `<img src="${b}assets/logo-hoa-sen-96.webp" width="34" height="34" alt="" fetchpriority="high" decoding="async">`;
+// Logo bông lúa (bản 96 px cho màn hình nét gấp đôi, hiển thị 40 px). Tải ngay vì nằm ở đầu trang.
+const LOGO = b => `<img src="${b}assets/logo-bong-lua-96.webp" width="40" height="40" alt="" fetchpriority="high" decoding="async">`;
 const BAG_IC = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`;
 const PHONE_IC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`;
 
@@ -86,7 +86,7 @@ const nav = base => `<div class="page"><nav class="top" aria-label="Chính"><div
 </div></nav>`;
 
 const footer = () => `<footer class="band" id="lien-he"><div class="wrap">
-  <div><p class="fh flogo"><img src="__BASE__assets/logo-hoa-sen-96.webp" width="28" height="28" alt="" loading="lazy" decoding="async">${esc(SHOP.name)}</p><p>${esc(SHOP.tagline)}.</p></div>
+  <div><p class="fh flogo"><img src="__BASE__assets/logo-bong-lua-96.webp" width="28" height="28" alt="" loading="lazy" decoding="async">${esc(SHOP.name)}</p><p>${esc(SHOP.tagline)}.</p></div>
   <div><p class="fh">Liên hệ</p><p>Hotline, Zalo: <a href="tel:${SHOP.phoneIntl}" class="nw">${SHOP.phone}</a></p><p>Email: <a href="mailto:${SHOP.email}">${SHOP.email}</a></p></div>
   <address style="font-style:normal"><p class="fh">Cửa hàng</p><p>${esc(SHOP.street)}, ${esc(SHOP.ward)}, ${esc(SHOP.district)}, ${esc(SHOP.city)}</p><p>Mở cửa ${esc(SHOP.hours)}</p></address>
   <div><p class="fh">Danh mục</p><p>${CATS.map(c => `<a href="__BASE__${c.slug}/">${esc(c.name)}</a>`).join(' · ')}</p><p class="sample">Tên, giá, địa chỉ và số điện thoại trên trang là dữ liệu mẫu.</p></div>
@@ -125,8 +125,9 @@ const sheets = () => `<div class="scrim" id="scrim"></div>
 const cartBar = () => `<div class="bbar page" id="bbar"><button type="button" class="bbinfo" data-act="cart"><span class="icon">${BAG_IC}<span class="cnt" data-cnt data-n="0">0</span></span><span><b id="bbTotal">Giỏ trống</b><small id="bbSub">Chọn gạo bên dưới</small></span></button><button type="button" class="btn amb" id="bbGo" data-act="bbgo">Chọn gạo</button></div>`;
 
 const dataTag = base => `<script type="application/json" id="gdx-data">${JSON.stringify({ base, products: PRODUCTS.map(({ id, slug, name, short, tl, reg, kg, stock, type, d, badge, alt }) => ({ id, slug, name, short, tl, reg, kg, stock, type, d, badge, alt })) }).replace(/</g, '\\u003c')}</script>`;
-// Nút liên hệ góc dưới phải: không có JS thì bấm mở thẳng Zalo; có JS thì mở khung chọn Zalo hoặc gọi.
+// Góc dưới phải: nút Zalo riêng (mở thẳng Zalo) và nút hạt gạo (sau này là trợ lý AI; hiện mở khung chọn Zalo hoặc gọi, không có JS thì mở thẳng Zalo).
 const fab = base => `<div class="fab" id="fab">
+  <a class="fab-zalo" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho cửa hàng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.6 9.6 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3.2a8.5 8.5 0 0 1 9 8.3z"/></svg><span>Zalo</span></a>
   <p class="fab-tip" id="fabTip" hidden>Dạ em nghe nè, anh/chị đang tìm gạo ăn gia đình hay lấy sỉ ạ?<button type="button" class="fab-x" id="fabTipX" aria-label="Ẩn lời chào">×</button></p>
   <div class="fab-panel" id="fabPanel" role="dialog" aria-labelledby="fabH" hidden>
     <p class="fab-h" id="fabH">Cần tư vấn chọn gạo?</p>
@@ -134,7 +135,7 @@ const fab = base => `<div class="fab" id="fab">
     <a class="btn pri" href="${SHOP.zalo}" target="_blank" rel="noopener">Nhắn Zalo</a>
     <a class="btn ghost" href="tel:${SHOP.phoneIntl}">Gọi <span class="nw">${SHOP.phone}</span></a>
   </div>
-  <a class="fab-btn" id="fabBtn" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Liên hệ cửa hàng qua Zalo hoặc điện thoại" aria-controls="fabPanel" aria-expanded="false"><img src="${base}assets/chatbot-avatar.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></a>
+  <a class="fab-btn" id="fabBtn" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Hỏi cách chọn gạo: nhắn Zalo hoặc gọi cửa hàng" aria-controls="fabPanel" aria-expanded="false"><img src="${base}assets/chatbot-avatar.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></a>
 </div>`;
 const tail = base => `${fab(base)}\n${dataTag(base)}\n<script src="${base}assets/app.js?v=${V_JS}" defer></script>\n</body>\n</html>\n`;
 

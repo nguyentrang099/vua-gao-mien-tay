@@ -29,7 +29,7 @@ for (const p of PRODUCTS) {
   await page.screenshot({ path: png });
   webp(png, `${OUT}/${p.slug}.webp`, 800); webp(png, `${OUT}/${p.slug}-400.webp`, 400, 80); webp(png, `${OUT}/${p.slug}.jpg`, 800, 82);
 }
-// Logo hoa sen, favicon, ảnh banner, ảnh chia sẻ (og-share-banner.jpg) lấy từ bộ ảnh bàn giao, không tạo ở đây.
+// Logo bông lúa, favicon, ảnh banner, ảnh chia sẻ (og-share-banner.jpg) lấy từ bộ ảnh bàn giao, không tạo ở đây.
 await b.close();
 const sizes = fs.readdirSync(OUT).map(f => `${f} ${(fs.statSync(`${OUT}/${f}`).size / 1024).toFixed(0)}KB`);
 console.log(sizes.join('\n'));

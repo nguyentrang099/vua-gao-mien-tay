@@ -30,13 +30,13 @@ Sửa sản phẩm, giá, danh mục, hỏi đáp trong `src/data.mjs` rồi ch�
 | `static/images/about-warehouse.webp` (+ `-600`) | 1152×864 | Khối "Về chúng tôi" trang chủ, tải trễ |
 | `static/images/product-gao-st25.webp` (+ `-500`) | 1000×1000 | Ô "Gạo hạt dài đặc sản" (trang chủ), đầu trang Gạo dẻo thơm và Gạo nở xốp |
 | `static/images/product-gao-nep-thom.webp` (+ `-500`) | 1000×1000 | Ô "Gạo nếp, gạo dẻo" (trang chủ), đầu trang Gạo nếp |
-| `static/assets/logo-hoa-sen.webp` (+ `-96`), `logo.png`, `favicon-32.png`, `apple-touch-icon.png` | 512, 96, 512, 32, 180 | Logo đầu và chân trang, favicon, logo trong schema |
+| `static/assets/logo-bong-lua.webp` (+ `-96`), `logo.png`, `favicon-32.png`, `apple-touch-icon.png` | 512, 96, 512, 32, 180 | Logo đầu và chân trang, favicon, logo trong schema |
 | `static/assets/chatbot-avatar.webp` | 256×256 | Nút liên hệ góc dưới phải (56 px máy tính, 48 px điện thoại) |
 | `static/og-share-banner.jpg` | 1200×630 | Ảnh chia sẻ Zalo/Facebook trang chủ và danh mục (cắt từ ảnh banner) |
 
 Ảnh sản phẩm riêng từng loại gạo vẫn giữ trong `static/images/<slug>.*`. Banner và ảnh kho gốc nhỏ hơn quy cách (1920×1080, 1200×900) nên dùng đúng kích thước gốc, không phóng to.
 
-Nút liên hệ góc dưới phải mở khung chọn Nhắn Zalo hoặc Gọi điện (không phải chatbot). Lời chào hiện sau 4 giây, mỗi phiên một lần.
+Góc dưới phải có 2 nút: nút Zalo (mở thẳng Zalo cửa hàng) và nút hạt gạo `chatbot-avatar.webp`. Nút hạt gạo dành cho trợ lý AI chọn gạo sau này; hiện tại nó hiện lời chào sau 4 giây (mỗi phiên một lần) và mở khung chọn Nhắn Zalo hoặc Gọi điện.
 
 ## Đã làm trong mã nguồn
 - Toàn bộ nội dung (tên, mô tả, giá, xuất xứ, cách nấu, hỏi đáp) có sẵn trong HTML, không chờ JavaScript.

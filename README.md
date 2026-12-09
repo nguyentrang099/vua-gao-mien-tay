@@ -1,4 +1,4 @@
-# Gạo Đồng Xanh – website bán gạo miền Tây (site tĩnh SSG)
+# Gạo Mekong – website bán gạo miền Tây (site tĩnh SSG)
 
 ## Đăng lên GitHub Pages (tự động)
 Mỗi lần đẩy code lên nhánh `main`, GitHub Actions (`.github/workflows/pages.yml`) chạy `node build.mjs` và đăng thư mục `dist/` lên GitHub Pages.
@@ -6,13 +6,13 @@ Mỗi lần đẩy code lên nhánh `main`, GitHub Actions (`.github/workflows/p
 Bật một lần trong repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 - Chưa có tên miền: site chạy ở `https://<tài-khoản>.github.io/<tên-repo>/`; canonical, sitemap, Open Graph tự theo địa chỉ này.
-- Có tên miền riêng: **Settings → Secrets and variables → Actions → Variables**, tạo biến `CUSTOM_DOMAIN` (vd `gaodongxanh.vn`), trỏ DNS theo hướng dẫn ở Settings → Pages, bật **Enforce HTTPS**, rồi chạy lại workflow (tab Actions → Run workflow). GitHub tự chuyển http → https.
+- Có tên miền riêng: **Settings → Secrets and variables → Actions → Variables**, tạo biến `CUSTOM_DOMAIN` (vd `gaomekong.vn`), trỏ DNS theo hướng dẫn ở Settings → Pages, bật **Enforce HTTPS**, rồi chạy lại workflow (tab Actions → Run workflow). GitHub tự chuyển http → https.
 - Lưu ý: khi site nằm ở `/<tên-repo>/`, Google không đọc `robots.txt` ở thư mục con. Sitemap vẫn nộp được trong Search Console (thuộc tính dạng URL prefix). Dùng tên miền riêng thì robots.txt hoạt động đầy đủ.
 
 ## Dựng site trên máy
 ```
 node build.mjs          # tạo dist/: 17 trang HTML, 404.html, sitemap.xml, robots.txt
-SITE_URL=https://gaodongxanh.vn node build.mjs   # dựng với địa chỉ khác
+SITE_URL=https://gaomekong.vn node build.mjs   # dựng với địa chỉ khác
 node tools/images.mjs   # (khi đổi sản phẩm) tạo lại ảnh vào static/, cần Playwright + Python Pillow; chạy build.mjs trước và sau
 ```
 Ảnh đã tạo nằm trong `static/` và được commit, nên GitHub Actions chỉ cần Node, không cần cài gì thêm.

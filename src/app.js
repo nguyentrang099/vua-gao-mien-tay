@@ -1,4 +1,4 @@
-/* Gạo Đồng Xanh – tương tác phía trình duyệt. Nội dung trang đã có sẵn trong HTML; script chỉ thêm lọc, giỏ hàng, bottom sheet. */
+/* Gạo Mekong – tương tác phía trình duyệt. Nội dung trang đã có sẵn trong HTML; script chỉ thêm lọc, giỏ hàng, bottom sheet. */
 {
 const D=JSON.parse(document.getElementById('gdx-data').textContent);
 const P=D.products,BASE=D.base;
@@ -107,7 +107,7 @@ form.addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return;
   const btn=$('#cSubmit');btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span> Đang tạo đơn…';
   setTimeout(()=>{const t=totals(),d=new Date(),v=n=>(form.querySelector(`input[name=${n}]:checked`)||{}).value||'';
     const tags=$$('input[name=fTag]:checked',form).map(i=>i.value),note=$('#fNote').value.trim();
-    const code=`GDX${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(100+Math.random()*900)}`;
+    const code=`GMK${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d.getDate())}-${Math.floor(100+Math.random()*900)}`;
     const lines=cart.map(l=>{const p=byId(l.id);return `• ${p.name}, bao ${l.s} kg × ${l.q}${l.f!=='once'?' ('+FREQ[l.f]+')':''} = ${vnd(bag(p,l.s)*l.q)}`}).join('\n');
     const txt=`Mã đơn: ${code}\nNgười nhận: ${$('#fName').value.trim()} · ${$('#fPhone').value.trim()}\nĐịa chỉ: ${$('#fAddr').value.trim()}\nGiao: ${v('fDate')}, ${v('fTime')}\n${lines}\nPhí giao: ${t.ship?vnd(t.ship):'Miễn phí'}\nTổng cộng: ${vnd(t.all)}\nThanh toán: ${v('fPay')}${tags.length||note?`\nGhi chú: ${[...tags,note].filter(Boolean).join('; ')}`:''}`;
     $('#oCode').textContent=code;$('#oText').textContent=txt;cart=[];save();renderCartUI();setStep('done');toast('Đã tạo đơn '+code)},700)});

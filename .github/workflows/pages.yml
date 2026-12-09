@@ -1,7 +1,7 @@
 # Tự dựng site và đăng lên GitHub Pages mỗi khi đẩy code lên nhánh main.
 # Cần bật một lần: Settings → Pages → Build and deployment → Source: GitHub Actions.
 # Dùng tên miền riêng: Settings → Secrets and variables → Actions → Variables,
-# tạo biến CUSTOM_DOMAIN (vd gaodongxanh.vn). Không có biến này thì site chạy ở
+# tạo biến CUSTOM_DOMAIN (vd gaomekong.vn). Không có biến này thì site chạy ở
 # https://<tên-tài-khoản>.github.io/<tên-repo>/
 name: Đăng site lên GitHub Pages
 

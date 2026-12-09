@@ -125,9 +125,8 @@ const sheets = () => `<div class="scrim" id="scrim"></div>
 const cartBar = () => `<div class="bbar page" id="bbar"><button type="button" class="bbinfo" data-act="cart"><span class="icon">${BAG_IC}<span class="cnt" data-cnt data-n="0">0</span></span><span><b id="bbTotal">Giỏ trống</b><small id="bbSub">Chọn gạo bên dưới</small></span></button><button type="button" class="btn amb" id="bbGo" data-act="bbgo">Chọn gạo</button></div>`;
 
 const dataTag = base => `<script type="application/json" id="gdx-data">${JSON.stringify({ base, products: PRODUCTS.map(({ id, slug, name, short, tl, reg, kg, stock, type, d, badge, alt }) => ({ id, slug, name, short, tl, reg, kg, stock, type, d, badge, alt })) }).replace(/</g, '\\u003c')}</script>`;
-// Góc dưới phải: nút Zalo riêng (mở thẳng Zalo) và nút hạt gạo (sau này là trợ lý AI; hiện mở khung chọn Zalo hoặc gọi, không có JS thì mở thẳng Zalo).
+// Góc dưới phải: nút hạt gạo ở trên, nút Zalo riêng (mở thẳng Zalo) ở dưới cùng. Nút hạt gạo sau này là trợ lý AI; hiện mở khung chọn Zalo hoặc gọi, không có JS thì mở thẳng Zalo.
 const fab = base => `<div class="fab" id="fab">
-  <a class="fab-zalo" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho cửa hàng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.6 9.6 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3.2a8.5 8.5 0 0 1 9 8.3z"/></svg><span>Zalo</span></a>
   <p class="fab-tip" id="fabTip" hidden>Dạ em nghe nè, anh/chị đang tìm gạo ăn gia đình hay lấy sỉ ạ?<button type="button" class="fab-x" id="fabTipX" aria-label="Ẩn lời chào">×</button></p>
   <div class="fab-panel" id="fabPanel" role="dialog" aria-labelledby="fabH" hidden>
     <p class="fab-h" id="fabH">Cần tư vấn chọn gạo?</p>
@@ -136,6 +135,7 @@ const fab = base => `<div class="fab" id="fab">
     <a class="btn ghost" href="tel:${SHOP.phoneIntl}">Gọi <span class="nw">${SHOP.phone}</span></a>
   </div>
   <a class="fab-btn" id="fabBtn" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Hỏi cách chọn gạo: nhắn Zalo hoặc gọi cửa hàng" aria-controls="fabPanel" aria-expanded="false"><img src="${base}assets/chatbot-avatar.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></a>
+  <a class="fab-zalo" href="${SHOP.zalo}" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho cửa hàng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.6 9.6 0 0 1-3.6-.7L3 21l1.6-4.4A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3.2a8.5 8.5 0 0 1 9 8.3z"/></svg><span>Zalo</span></a>
 </div>`;
 const tail = base => `${fab(base)}\n${dataTag(base)}\n<script src="${base}assets/app.js?v=${V_JS}" defer></script>\n</body>\n</html>\n`;
 

@@ -36,7 +36,7 @@ Sửa sản phẩm, giá, danh mục, hỏi đáp trong `src/data.mjs` rồi ch�
 
 Ảnh sản phẩm riêng từng loại gạo vẫn giữ trong `static/images/<slug>.*`. Banner và ảnh kho gốc nhỏ hơn quy cách (1920×1080, 1200×900) nên dùng đúng kích thước gốc, không phóng to.
 
-Góc dưới phải có 2 nút: nút Zalo (mở thẳng Zalo cửa hàng) và nút hạt gạo `chatbot-avatar.webp`. Nút hạt gạo dành cho trợ lý AI chọn gạo sau này; hiện tại nó hiện lời chào sau 4 giây (mỗi phiên một lần) và mở khung chọn Nhắn Zalo hoặc Gọi điện.
+Góc dưới phải có 2 nút: nút hạt gạo `chatbot-avatar.webp` ở trên và nút Zalo (mở thẳng Zalo cửa hàng) ở dưới cùng. Nút hạt gạo dành cho trợ lý AI chọn gạo sau này; hiện tại nó hiện lời chào sau 4 giây (mỗi phiên một lần) và mở khung chọn Nhắn Zalo hoặc Gọi điện.
 
 ## Đã làm trong mã nguồn
 - Toàn bộ nội dung (tên, mô tả, giá, xuất xứ, cách nấu, hỏi đáp) có sẵn trong HTML, không chờ JavaScript.

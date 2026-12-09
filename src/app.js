@@ -164,3 +164,20 @@ document.addEventListener('click',e=>{const t=e.target;if(e.defaultPrevented)ret
 const bb=$('#buyBox');if(bb)renderBuy(bb);
 renderCartUI();
 }
+
+/* Nút liên hệ góc dưới phải: lời chào hiện sau 4 giây (mỗi phiên một lần), bấm nút mở khung Zalo / gọi điện. */
+{
+const fab=document.getElementById('fab');
+if(fab){
+  const btn=document.getElementById('fabBtn'),panel=document.getElementById('fabPanel'),tip=document.getElementById('fabTip');
+  const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const hideTip=()=>{tip.hidden=true;ss.set('gm-tip','1')};
+  const setOpen=o=>{panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o){hideTip();panel.querySelector('a').focus({preventScroll:true})}};
+  btn.addEventListener('click',e=>{e.preventDefault();setOpen(panel.hidden)});
+  document.getElementById('fabTipX').addEventListener('click',hideTip);
+  tip.addEventListener('click',e=>{if(e.target===tip)setOpen(true)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus()}});
+  document.addEventListener('click',e=>{if(!panel.hidden&&!fab.contains(e.target))setOpen(false)});
+  if(!ss.get('gm-tip'))setTimeout(()=>{if(panel.hidden)tip.hidden=false},4000);
+}
+}

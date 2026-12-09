@@ -1,4 +1,4 @@
-// Tạo ảnh sản phẩm (WebP 800 + 400, JPG cho Open Graph), logo.png và og-image.jpg: node tools/images.mjs
+// Tạo ảnh từng sản phẩm (WebP 800 + 400, JPG cho Open Graph): node tools/images.mjs
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -29,17 +29,7 @@ for (const p of PRODUCTS) {
   await page.screenshot({ path: png });
   webp(png, `${OUT}/${p.slug}.webp`, 800); webp(png, `${OUT}/${p.slug}-400.webp`, 400, 80); webp(png, `${OUT}/${p.slug}.jpg`, 800, 82);
 }
-// logo
-await page.setViewportSize({ width: 512, height: 512 });
-await page.setContent(`<body style="margin:0;background:transparent">${fs.readFileSync('dist/assets/logo.svg', 'utf8').replace('width="34" height="34"', 'width="512" height="512"')}</body>`);
-await page.screenshot({ path: 'static/assets/logo.png', omitBackground: true });
-// og-image: chụp phần đầu trang chủ
-await page.setViewportSize({ width: 1200, height: 630 });
-await page.goto('file://' + process.cwd() + '/dist/index.html');
-await page.evaluate(() => { document.querySelector('nav.top').style.display = 'none'; document.querySelector('.bbar')?.remove(); });
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: `${TMP}/og.png`, clip: { x: 0, y: 0, width: 1200, height: 630 } });
-execFileSync('python3', ['-I', '-c', `import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=84,optimize=True,progressive=True)`, `${TMP}/og.png`, 'static/og-image.jpg']);
+// Logo hoa sen, favicon, ảnh banner, ảnh chia sẻ (og-share-banner.jpg) lấy từ bộ ảnh bàn giao, không tạo ở đây.
 await b.close();
 const sizes = fs.readdirSync(OUT).map(f => `${f} ${(fs.statSync(`${OUT}/${f}`).size / 1024).toFixed(0)}KB`);
 console.log(sizes.join('\n'));

@@ -17,11 +17,26 @@ Bật một lần trong repo: **Settings → Pages → Build and deployment → 
 ```
 node build.mjs          # tạo dist/: 17 trang HTML, 404.html, sitemap.xml, robots.txt
 SITE_URL=https://gaomekong.vn node build.mjs   # dựng với địa chỉ khác
-node tools/images.mjs   # (khi đổi sản phẩm) tạo lại ảnh vào static/, cần Playwright + Python Pillow; chạy build.mjs trước và sau
+node tools/images.mjs   # (khi đổi sản phẩm) tạo lại ảnh từng sản phẩm vào static/images/, cần Playwright + Python Pillow
 ```
 Ảnh đã tạo nằm trong `static/` và được commit, nên GitHub Actions chỉ cần Node, không cần cài gì thêm.
 Sửa sản phẩm, giá, danh mục, hỏi đáp trong `src/data.mjs` rồi chạy lại `node build.mjs`; trang, sitemap và schema tự cập nhật.
 Địa chỉ site lấy từ biến `SITE_URL` (GitHub Actions tự đặt), mặc định `https://gaomekong.com`.
+
+## Ảnh bàn giao (tài liệu "Bộ Tài nguyên Hình ảnh")
+| Tệp | Kích thước | Dùng ở |
+|---|---|---|
+| `static/images/hero-banner.webp` (+ `-768`) | 1344×756 | Ảnh nền đầu trang chủ, tải ngay, lớp phủ `.hero-overlay` |
+| `static/images/about-warehouse.webp` (+ `-600`) | 1152×864 | Khối "Về chúng tôi" trang chủ, tải trễ |
+| `static/images/product-gao-st25.webp` (+ `-500`) | 1000×1000 | Ô "Gạo hạt dài đặc sản" (trang chủ), đầu trang Gạo dẻo thơm và Gạo nở xốp |
+| `static/images/product-gao-nep-thom.webp` (+ `-500`) | 1000×1000 | Ô "Gạo nếp, gạo dẻo" (trang chủ), đầu trang Gạo nếp |
+| `static/assets/logo-hoa-sen.webp` (+ `-96`), `logo.png`, `favicon-32.png`, `apple-touch-icon.png` | 512, 96, 512, 32, 180 | Logo đầu và chân trang, favicon, logo trong schema |
+| `static/assets/chatbot-avatar.webp` | 256×256 | Nút liên hệ góc dưới phải (56 px máy tính, 48 px điện thoại) |
+| `static/og-share-banner.jpg` | 1200×630 | Ảnh chia sẻ Zalo/Facebook trang chủ và danh mục (cắt từ ảnh banner) |
+
+Ảnh sản phẩm riêng từng loại gạo vẫn giữ trong `static/images/<slug>.*`. Banner và ảnh kho gốc nhỏ hơn quy cách (1920×1080, 1200×900) nên dùng đúng kích thước gốc, không phóng to.
+
+Nút liên hệ góc dưới phải mở khung chọn Nhắn Zalo hoặc Gọi điện (không phải chatbot). Lời chào hiện sau 4 giây, mỗi phiên một lần.
 
 ## Đã làm trong mã nguồn
 - Toàn bộ nội dung (tên, mô tả, giá, xuất xứ, cách nấu, hỏi đáp) có sẵn trong HTML, không chờ JavaScript.
